@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BveExVvvfSynth v1.0.1-beta — 公開ページ | LastNumber404</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+    body {
+      font-family: "Inter", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", sans-serif;
+      background-color: #020617;
+      color: #e2e8f0;
+    }
+    .mono-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    .grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(16, 185, 129, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(16, 185, 129, 0.06) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+    .tab-btn[aria-selected="true"] {
+      background-color: rgba(16, 185, 129, 0.16);
+      border-color: rgba(16, 185, 129, 0.65);
+      color: #6ee7b7;
+    }
+    .modal-backdrop {
+      background-color: rgba(2, 6, 23, 0.82);
+      backdrop-filter: blur(6px);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+  <!-- Header / Navigation -->
+  <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 font-bold text-sm mono-num">
+          VF
+        </span>
+        <div class="truncate">
+          <div class="flex items-center gap-2">
+            <span class="font-bold tracking-tight text-slate-100 truncate">BveExVvvfSynth</span>
+            <span class="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-amber-500/15 text-amber-300 border border-amber-400/40 shrink-0">
+              v1.0.1-beta
+            </span>
+          </div>
+          <p class="text-[11px] text-slate-400 hidden sm:block truncate">LastNumber404 / BveEX 2.0・2.1 VehiclePlugin &amp; Editor</p>
+        </div>
+      </div>
+
+      <nav class="flex items-center gap-2 sm:gap-3 shrink-0" aria-label="メインナビゲーション">
+        <a
+          href="https://lastnumber404.github.io/home/"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-slate-700 bg-slate-900/90 text-slate-200 hover:border-emerald-500/60 hover:text-emerald-300 transition"
+        >
+          <span aria-hidden="true">←</span>
+          <span>ホームに戻る</span>
+        </a>
+        <button
+          type="button"
+          id="navDownloadBtn"
+          class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-emerald-500 text-slate-950 hover:bg-emerald-400 transition shadow-sm shadow-emerald-500/20"
+        >
+          <span>ダウンロード</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1">
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden border-b border-slate-800/80 grid-bg">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+        <div class="max-w-3xl space-y-5">
+          <div class="inline-flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-amber-500/15 text-amber-300 border border-amber-400/35">
+              β版公開中 (v1.0.1-beta)
+            </span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-cyan-500/10 text-cyan-300 border border-cyan-500/30">
+              BVE5 (x86) / BVE6 (x64) + BveEX 2.0 / 2.1
+            </span>
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
+            リアルタイム3相VVVFシンセ &amp; 車両データ作成エディタ
+          </h1>
+
+          <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+            BVE Trainsim 向けに3相インバータの非同期・同期・広幅3パルス・1パルス変調音をリアルタイム合成する BveEX プラグインと、単体
+            <code class="px-1.5 py-0.5 rounded bg-slate-800 text-emerald-300 text-xs">.exe</code>
+            で車両ファイル一式を作成・編集できる専用エディタのβ版パッケージです。
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <button
+              type="button"
+              id="heroDownloadBtn"
+              class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm sm:text-base font-bold bg-emerald-500 text-slate-950 hover:bg-emerald-400 transition shadow-lg shadow-emerald-500/20"
+            >
+              <span>確認画面へ進んでダウンロード</span>
+              <span aria-hidden="true">→</span>
+            </button>
+            <a
+              href="https://lastnumber404.github.io/home/"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold border border-slate-700 bg-slate-900/90 text-slate-200 hover:border-emerald-500/60 hover:text-emerald-300 transition"
+            >
+              <span aria-hidden="true">←</span>
+              <span>ホームに戻る</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 max-w-xl">
+            <div class="rounded-lg border border-slate-800 bg-slate-900/75 p-3">
+              <div class="text-[11px] text-slate-400">配布形式</div>
+              <div class="text-sm font-bold text-slate-100 mt-0.5 mono-num">単一 ZIP</div>
+            </div>
+            <div class="rounded-lg border border-slate-800 bg-slate-900/75 p-3">
+              <div class="text-[11px] text-slate-400">対応プラグイン</div>
+              <div class="text-sm font-bold text-emerald-300 mt-0.5 mono-num">BveEX 2.0 / 2.1</div>
+            </div>
+            <div class="rounded-lg border border-slate-800 bg-slate-900/75 p-3">
+              <div class="text-[11px] text-slate-400">実行環境</div>
+              <div class="text-sm font-bold text-cyan-300 mt-0.5 mono-num">.NET 4.8</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Details Tabs Section -->
+    <section class="max-w-5xl mx-auto px-4 sm:px-6 py-10">
+      <div class="flex flex-wrap gap-2 border-b border-slate-800 pb-4 mb-6" role="tablist" aria-label="公開情報タブ">
+        <button type="button" role="tab" aria-selected="true" data-tab="features" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold border border-slate-800 bg-slate-900 text-slate-300 hover:border-slate-700 transition">
+          主な機能
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-tab="files" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold border border-slate-800 bg-slate-900 text-slate-300 hover:border-slate-700 transition">
+          同梱ファイル構成
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-tab="setup" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold border border-slate-800 bg-slate-900 text-slate-300 hover:border-slate-700 transition">
+          導入手順
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-tab="beta" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold border border-slate-800 bg-slate-900 text-slate-300 hover:border-slate-700 transition">
+          利用規約・ガイドライン
+        </button>
+      </div>
+
+      <!-- Tab Panel: Features -->
+      <div data-panel="features" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <article class="rounded-xl border border-slate-800 bg-slate-900/70 p-5">
+          <h3 class="text-base font-bold text-emerald-300 mb-2">単体 .exe で完結・配置パス非依存</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            <code class="text-xs bg-slate-800 px-1.5 py-0.5 rounded">BveExVvvfSynth.Editor.exe</code> 内部にプラグイン本体（<code class="text-xs bg-slate-800 px-1.5 py-0.5 rounded">BveExVvvfSynth.dll</code>）を埋め込み済み。デスクトップや任意のフォルダに単体配置して即座に起動・編集・車両データ出力ができます。
+          </p>
+        </article>
+        <article class="rounded-xl border border-slate-800 bg-slate-900/70 p-5">
+          <h3 class="text-base font-bold text-cyan-300 mb-2">BVE車両データ＆性能CSVを一括生成</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            <code class="text-xs bg-slate-800 px-1.5 py-0.5 rounded">Vehicle.txt</code>・<code class="text-xs bg-slate-800 px-1.5 py-0.5 rounded">Parameters.txt</code>・各種性能CSV・無音WAV・BveEXプラグイン一式を「車両データ作成」ボタンで自動生成。グラフ確認しながら調整できます。
+          </p>
+        </article>
+        <article class="rounded-xl border border-slate-800 bg-slate-900/70 p-5">
+          <h3 class="text-base font-bold text-emerald-300 mb-2">非同期→同期シームレス音色整合</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            非同期モード終了後の同期・広幅3パルス・1パルス変調を、非同期終端音のピッチ・音色へ自動整合して繋ぎます。全体およびラベル別のピッチシフト（±50半音）にも対応しています。
+          </p>
+        </article>
+        <article class="rounded-xl border border-slate-800 bg-slate-900/70 p-5">
+          <h3 class="text-base font-bold text-cyan-300 mb-2">OBSキャプチャ対応リアルタイム波形モニター</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            BVE走行中の右クリックメニュー（Plugins）からフォーカス非奪取の最前面モニターを表示可能。OBS の画面キャプチャ・ウィンドウキャプチャ両対応、枠なしオーバーレイ表示にも対応しています。
+          </p>
+        </article>
+      </div>
+
+      <!-- Tab Panel: Files -->
+      <div data-panel="files" class="hidden space-y-4">
+        <div class="rounded-xl border border-slate-800 bg-slate-900/75 p-5">
+          <h3 class="text-base font-bold text-slate-100 mb-3">BveExVvvfSynth_Beta.zip 同梱構成</h3>
+          <ul class="space-y-2 text-sm text-slate-300 mono-num">
+            <li class="flex flex-wrap justify-between gap-2">
+              <span class="text-emerald-300">BveExVvvfSynth.Editor.exe</span>
+              <span class="text-xs text-slate-400">スタンドアロンGUIエディタ（BveExVvvfSynth.dll を内部に埋め込み済み）</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Tab Panel: Setup -->
+      <div data-panel="setup" class="hidden space-y-3">
+        <ol class="space-y-3">
+          <li class="rounded-xl border border-slate-800 bg-slate-900/70 p-4 flex gap-3.5">
+            <span class="h-7 w-7 shrink-0 rounded-full bg-emerald-500/20 border border-emerald-500/50 text-emerald-300 font-bold text-sm flex items-center justify-center mono-num">1</span>
+            <div>
+              <h3 class="text-sm font-bold text-slate-100">ZIP を展開して BveEX 導入済み環境を用意</h3>
+              <p class="text-sm text-slate-300 mt-1">BVE Trainsim 5 または 6 に BveEX 2.0 / 2.1 が導入されていることを確認し、ダウンロードした ZIP を任意のフォルダへ展開します。</p>
+            </div>
+          </li>
+          <li class="rounded-xl border border-slate-800 bg-slate-900/70 p-4 flex gap-3.5">
+            <span class="h-7 w-7 shrink-0 rounded-full bg-emerald-500/20 border border-emerald-500/50 text-emerald-300 font-bold text-sm flex items-center justify-center mono-num">2</span>
+            <div>
+              <h3 class="text-sm font-bold text-slate-100">エディタで車両データを作成・出力</h3>
+              <p class="text-sm text-slate-300 mt-1"><code class="text-xs bg-slate-800 px-1.5 py-0.5 rounded">BveExVvvfSynth.Editor.exe</code> を起動してパルス変調や性能パラメータを調整し、「車両データ作成」ボタンから任意のフォルダへ出力します。</p>
+            </div>
+          </li>
+          <li class="rounded-xl border border-slate-800 bg-slate-900/70 p-4 flex gap-3.5">
+            <span class="h-7 w-7 shrink-0 rounded-full bg-emerald-500/20 border border-emerald-500/50 text-emerald-300 font-bold text-sm flex items-center justify-center mono-num">3</span>
+            <div>
+              <h3 class="text-sm font-bold text-slate-100">BVE のシナリオから車両を指定して走行</h3>
+              <p class="text-sm text-slate-300 mt-1">出力フォルダを BVE のシナリオフォルダへ配置し、シナリオファイルで <code class="text-xs bg-slate-800 px-1.5 py-0.5 rounded">Vehicle = &lt;フォルダ名&gt;\Vehicle.txt</code> を指定します。右クリックメニュー（Plugins）から波形モニターも開けます。</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <!-- Tab Panel: Guidelines & Beta Terms (Bve trainsim 制作・公開ガイドライン準拠) -->
+      <div data-panel="beta" class="hidden space-y-4">
+        <div class="rounded-xl border border-emerald-500/30 bg-slate-900/80 p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+            <div>
+              <h3 class="text-base font-bold text-emerald-300">著作権・二次使用・再配布・免責事項</h3>
+              <p class="text-xs text-slate-400 mt-0.5">
+                本公開ページおよび配布ソフトウェアは
+                <a href="https://bvets.net/jp/edit/guidelines/" target="_blank" rel="noopener noreferrer" class="text-cyan-300 hover:text-cyan-200 underline underline-offset-2">Bve trainsim 制作・公開ガイドライン</a>
+                に準拠しています。
+              </p>
+            </div>
+            <span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-800 text-slate-200 border border-slate-700 mono-num">
+              Copyright (C) 2026 LastNumber404
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-slate-300">
+            <div class="rounded-lg border border-slate-800 bg-slate-950/60 p-4 space-y-1.5">
+              <h4 class="font-bold text-slate-100">1. 著作権表示・権利関係（第1項）</h4>
+              <p class="text-xs sm:text-sm leading-relaxed">
+                本公開ページおよび配布実行ファイル（内蔵DLL含む）の著作権はすべて <strong>LastNumber404</strong> に帰属します（<strong>Copyright (C) 2026 LastNumber404</strong>）。他者の車両・路線・音声等の二次使用ファイルは含まれていません。
+              </p>
+            </div>
+            <div class="rounded-lg border border-slate-800 bg-slate-950/60 p-4 space-y-1.5">
+              <h4 class="font-bold text-slate-100">2. 二次使用・転載について（第2項・第3項）</h4>
+              <p class="text-xs sm:text-sm leading-relaxed">
+                公開せず個人で楽しむ範囲の利用・改変は自由です。本プラグインや一部データを他作品へ組み込んで公開・二次使用する場合は事前に連絡窓口より許可を得て、公開ページと README に出典（Copyright (C) 2026 LastNumber404）と使用範囲を明示してください。無断使用は厳禁です。
+              </p>
+            </div>
+            <div class="rounded-lg border border-slate-800 bg-slate-950/60 p-4 space-y-1.5">
+              <h4 class="font-bold text-slate-100">3. 再配布の禁止（第6項）</h4>
+              <p class="text-xs sm:text-sm leading-relaxed">
+                作者の事前許可なく、本アーカイブ（<code class="text-xs bg-slate-800 px-1 rounded">BveExVvvfSynth_Beta.zip</code>）や同梱ファイルを Web サイト・アップローダ・メール・移動可能な媒体（光学ディスク、フラッシュメモリー等）で不特定多数へ再配布することを禁止します。無断再配布による損害は再配布者が責任を負います。
+              </p>
+            </div>
+            <div class="rounded-lg border border-slate-800 bg-slate-950/60 p-4 space-y-1.5">
+              <h4 class="font-bold text-slate-100">4. 連絡窓口・公開前チェック（第4項・第5項）</h4>
+              <p class="text-xs sm:text-sm leading-relaxed">
+                転載・二次使用許可の確認や不具合報告の窓口は
+                <a href="https://lastnumber404.github.io/home/" rel="noopener noreferrer" class="text-emerald-300 hover:text-emerald-200 underline underline-offset-2">公式サイト（ホーム）</a>
+                です（※個別サポートを強制するものではありません）。公開前に欠損・エラー・権利侵害がないことを確認済みです。
+              </p>
+            </div>
+          </div>
+
+          <div class="rounded-lg border border-amber-500/35 bg-amber-500/5 p-4 space-y-1.5">
+            <h4 class="text-sm font-bold text-amber-300">5. 免責事項・β版仕様（第7項）</h4>
+            <ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm text-slate-300">
+              <li>本ソフトは無償公開のフリーウェア（β版 <code class="text-xs bg-slate-800 px-1 rounded">v1.0.1-beta</code>）です。入手・利用は利用者の自己責任とし、使用・公開・使用不能により生じた一切の損害について作者は責任を負いません。</li>
+              <li>利用に要する通信費等の各種費用は利用者個人の負担となります。公序良俗や各種法令に反する行為・諸権利を侵害する利用は厳禁です。</li>
+              <li>β版のため仕様・設定形式は予告なく変更される場合があります。既存車両フォルダを上書きする際は事前にバックアップを取得してください。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Callout Banner -->
+      <div class="mt-10 rounded-2xl border border-emerald-500/30 bg-gradient-to-r from-emerald-950/50 via-slate-900 to-cyan-950/40 p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-lg font-bold text-white">BveExVvvfSynth v1.0.1-beta をダウンロード</h2>
+          <p class="text-sm text-slate-300 mt-0.5">ダウンロード前に確認画面で動作要件・β版注意事項をご確認いただけます。</p>
+        </div>
+        <button
+          type="button"
+          id="bannerDownloadBtn"
+          class="shrink-0 inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-bold bg-emerald-500 text-slate-950 hover:bg-emerald-400 transition"
+        >
+          <span>確認画面を開く</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800/80 bg-slate-950">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+      <div class="mono-num">Copyright (C) 2026 LastNumber404 — BveExVvvfSynth v1.0.1-beta</div>
+      <div class="flex flex-wrap items-center gap-4">
+        <a
+          href="https://bvets.net/jp/edit/guidelines/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-slate-300 hover:text-cyan-300 underline underline-offset-4"
+        >
+          Bve trainsim 制作・公開ガイドライン
+        </a>
+        <a
+          href="https://lastnumber404.github.io/home/"
+          rel="noopener noreferrer"
+          class="text-emerald-300 hover:text-emerald-200 underline underline-offset-4 font-medium"
+        >
+          ホームに戻る / 連絡窓口
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Confirmation Screen Modal (確認画面) -->
+  <div
+    id="confirmModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="confirmModalTitle"
+  >
+    <div class="w-full max-w-xl rounded-2xl border border-slate-700 bg-slate-900 shadow-2xl overflow-hidden">
+      <!-- Modal Header -->
+      <div class="px-6 py-4 border-b border-slate-800 flex items-center justify-between gap-3 bg-slate-950/60">
+        <div class="flex items-center gap-2.5">
+          <span class="px-2 py-0.5 text-[11px] font-bold rounded bg-amber-500/20 text-amber-300 border border-amber-400/40">確認画面</span>
+          <h2 id="confirmModalTitle" class="text-base font-bold text-white">ダウンロード前のご確認</h2>
+        </div>
+        <button
+          type="button"
+          id="closeModalIconBtn"
+          class="h-8 w-8 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 flex items-center justify-center transition"
+          aria-label="確認画面を閉じる"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- Step 1: Confirmation Content -->
+      <div id="confirmStepView" class="p-6 space-y-4 max-h-[75vh] overflow-y-auto">
+        <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-4 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+          <div>
+            <span class="text-slate-400 block">ファイル名</span>
+            <span class="text-emerald-300 font-semibold mono-num">BveExVvvfSynth_Beta.zip</span>
+          </div>
+          <div>
+            <span class="text-slate-400 block">バージョン / 区分</span>
+            <span class="text-amber-300 font-semibold mono-num">v1.0.1-beta (β版)</span>
+          </div>
+          <div>
+            <span class="text-slate-400 block">対応シミュレータ</span>
+            <span class="text-slate-200">BVE5 (x86) / BVE6 (x64) + BveEX 2.0/2.1</span>
+          </div>
+          <div>
+            <span class="text-slate-400 block">実行要件</span>
+            <span class="text-cyan-300 font-semibold mono-num">Windows 10/11 · .NET 4.8</span>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">著作権・利用条件・免責事項（ガイドライン準拠）</h3>
+            <span class="text-[11px] text-slate-400 mono-num">Copyright (C) 2026 LastNumber404</span>
+          </div>
+          <ul class="space-y-1.5 text-xs sm:text-sm text-slate-300 list-disc pl-5">
+            <li><strong>著作権・二次使用</strong>：著作権は LastNumber404 に帰属します。公開を伴う二次使用・転載は事前の許可と出典明示が必要です（個人利用は自由）。</li>
+            <li><strong>再配布の禁止</strong>：作者の許可なく本アーカイブや同梱ファイルをアップローダ・Web・媒体等で不特定多数へ再配布することは禁止です。</li>
+            <li><strong>免責・β版仕様</strong>：無償のβ版につき入手・利用は自己責任とし、損害の責任は負いかねます（通信費等の費用は利用者負担・既存データのバックアップ推奨）。</li>
+            <li><strong>連絡窓口・準拠</strong>：転載許可や不具合報告は <a href="https://lastnumber404.github.io/home/" rel="noopener noreferrer" class="text-emerald-300 underline underline-offset-2">ホーム</a> へ。<a href="https://bvets.net/jp/edit/guidelines/" target="_blank" rel="noopener noreferrer" class="text-cyan-300 underline underline-offset-2">Bve trainsim 制作・公開ガイドライン</a> 準拠。</li>
+          </ul>
+        </div>
+
+        <label class="flex items-start gap-3 rounded-xl border border-slate-700/80 bg-slate-800/50 p-3.5 cursor-pointer hover:border-emerald-500/60 transition">
+          <input
+            type="checkbox"
+            id="agreeCheckbox"
+            class="mt-0.5 h-4 w-4 rounded accent-emerald-500 cursor-pointer shrink-0"
+          />
+          <span class="text-xs sm:text-sm text-slate-200 leading-snug">
+            上記の著作権・二次使用・再配布禁止・免責事項（Bve trainsim 制作・公開ガイドライン準拠）および動作要件を確認し、同意しました。
+          </span>
+        </label>
+
+        <div class="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-2.5 pt-2">
+          <button
+            type="button"
+            id="cancelModalBtn"
+            class="px-4 py-2.5 rounded-xl text-sm font-medium border border-slate-700 bg-slate-800 text-slate-200 hover:bg-slate-700 transition"
+          >
+            キャンセルして戻る
+          </button>
+          <button
+            type="button"
+            id="executeDownloadBtn"
+            disabled
+            class="px-5 py-2.5 rounded-xl text-sm font-bold bg-emerald-500 text-slate-950 hover:bg-emerald-400 disabled:bg-slate-700 disabled:text-slate-400 disabled:cursor-not-allowed transition"
+          >
+            同意してダウンロードを実行
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 2: Download Started Confirmation -->
+      <div id="doneStepView" class="hidden p-6 space-y-4">
+        <div class="rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-4 space-y-1.5">
+          <div class="text-sm font-bold text-emerald-300">ダウンロードを開始しました</div>
+          <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+            <code class="px-1.5 py-0.5 rounded bg-slate-900 text-emerald-300 mono-num">BveExVvvfSynth_Beta.zip</code> の取得をリクエストしました。ダウンロードが始まらない場合は、下の再ダウンロードボタンをご利用ください。
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <button
+            type="button"
+            id="retryDownloadBtn"
+            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold border border-emerald-500/50 text-emerald-300 hover:bg-emerald-500/15 transition"
+          >
+            <span>再ダウンロード (BveExVvvfSynth_Beta.zip)</span>
+          </button>
+          <div class="flex items-center gap-2">
+            <a
+              href="https://lastnumber404.github.io/home/"
+              rel="noopener noreferrer"
+              class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border border-slate-700 text-slate-200 hover:border-emerald-500/50 transition"
+            >
+              ホームに戻る
+            </a>
+            <button
+              type="button"
+              id="doneCloseBtn"
+              class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-800 text-white hover:bg-slate-700 transition"
+            >
+              ページへ戻る
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // --- Tab switching ---
+      const tabButtons = document.querySelectorAll('[data-tab]');
+      const tabPanels = document.querySelectorAll('[data-panel]');
+
+      function activateTab(tabName) {
+        tabButtons.forEach((btn) => {
+          const active = btn.getAttribute('data-tab') === tabName;
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        tabPanels.forEach((panel) => {
+          const active = panel.getAttribute('data-panel') === tabName;
+          panel.classList.toggle('hidden', !active);
+        });
+      }
+
+      tabButtons.forEach((btn) => {
+        btn.addEventListener('click', () => activateTab(btn.getAttribute('data-tab')));
+      });
+
+      // --- Confirmation Screen Modal (確認画面) ---
+      const modal = document.getElementById('confirmModal');
+      const confirmStepView = document.getElementById('confirmStepView');
+      const doneStepView = document.getElementById('doneStepView');
+      const agreeCheckbox = document.getElementById('agreeCheckbox');
+      const executeDownloadBtn = document.getElementById('executeDownloadBtn');
+
+      function openConfirmModal() {
+        confirmStepView.classList.remove('hidden');
+        doneStepView.classList.add('hidden');
+        agreeCheckbox.checked = false;
+        executeDownloadBtn.disabled = true;
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function closeConfirmModal() {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      function triggerZipDownload() {
+        const fileName = 'BveExVvvfSynth_Beta.zip';
+        const a = document.createElement('a');
+        a.href = './' + fileName;
+        a.download = fileName;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      }
+
+      ['navDownloadBtn', 'heroDownloadBtn', 'bannerDownloadBtn'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('click', openConfirmModal);
+      });
+
+      ['closeModalIconBtn', 'cancelModalBtn', 'doneCloseBtn'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('click', closeConfirmModal);
+      });
+
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeConfirmModal();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+          closeConfirmModal();
+        }
+      });
+
+      agreeCheckbox.addEventListener('change', () => {
+        executeDownloadBtn.disabled = !agreeCheckbox.checked;
+      });
+
+      executeDownloadBtn.addEventListener('click', () => {
+        if (!agreeCheckbox.checked) return;
+        triggerZipDownload();
+
+        try {
+          localStorage.setItem('bveex_vvvf_beta_agreed', '1.0.1-beta');
+        } catch (_) {}
+
+        confirmStepView.classList.add('hidden');
+        doneStepView.classList.remove('hidden');
+      });
+
+      const retryDownloadBtn = document.getElementById('retryDownloadBtn');
+      if (retryDownloadBtn) {
+        retryDownloadBtn.addEventListener('click', triggerZipDownload);
+      }
+    })();
+  </script>
+</body>
+</html>
